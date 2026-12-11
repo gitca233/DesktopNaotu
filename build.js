@@ -40,8 +40,12 @@ function copyDir(srcDir, dstDir) {
   }
 }
 
-function concat(files, dst) {
-  const chunks = files.map(f => fs.readFileSync(path.join(root, f)));
+function concat(files, dst, separator = "\n;\n") {
+  const chunks = [];
+  files.forEach((f, index) => {
+    if (index > 0) chunks.push(Buffer.from(separator));
+    chunks.push(fs.readFileSync(path.join(root, f)));
+  });
   mkdirp(path.dirname(dst));
   fs.writeFileSync(dst, Buffer.concat(chunks));
 }
@@ -111,7 +115,7 @@ const vendorCss = [
   "bower_components/color-picker/dist/color-picker.css",
   "bower_components/kityminder-editor/dist/kityminder.editor.css"
 ];
-concat(vendorCss, path.join(dist, "style/vendor.css"));
+concat(vendorCss, path.join(dist, "style/vendor.css"), "\n");
 
 // 字体与图片
 copyDir("bower_components/bootstrap/dist/fonts", path.join(dist, "fonts"));
@@ -119,6 +123,24 @@ copyDir("bower_components/kityminder-editor/dist/images", path.join(dist, "style
 
 // 多语言
 copyDir("locale", path.join(dist, "locale"));
+
+// SLIM-CHANGES: assets for the Swift-native shell (see slim/).
+// node-shim.js is the Node/Electron compatibility layer; vendor-libs bundles
+// moment/jszip/ejs, which the renderer require()s from npm under Electron.
+copy("slim/web/node-shim.js", path.join(dist, "js/node-shim.js"));
+copy("slim/web/selftest.js", path.join(dist, "js/selftest.js"));
+const vendorLibs = [
+  "node_modules/moment/min/moment-with-locales.min.js",
+  "node_modules/jszip/dist/jszip.min.js",
+  "node_modules/ejs/ejs.js"
+];
+for (const f of vendorLibs) {
+  if (!fs.existsSync(path.join(root, f))) {
+    console.error(`缺少前端依赖文件: ${f} (请先执行 npm install)`);
+    process.exit(1);
+  }
+}
+concat(vendorLibs, path.join(dist, "js/vendor-libs.js"));
 
 console.log(">>> 4/4 构建完成");
 

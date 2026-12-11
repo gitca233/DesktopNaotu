@@ -8,6 +8,11 @@
 
 > **Apple Silicon 适配版**：本 fork 在原项目基础上完成适配，支持 Apple Silicon（M1/M2/M3…）芯片原生 arm64 运行，并将 Electron 从 11 升级到 33，已实测可在新版 macOS（Ventura / Sonoma 及以上）上正常使用。
 
+> **💡 SlimNaotu（Swift 原生版，`slim` 分支）**：安装体积从 **约 240 MB → 3.4 MB**。
+> 用系统自带的 WebKit 替换 Electron 运行时，界面/功能/文件格式与原来完全一致，
+> 并沿用同一用户数据目录（配置、最近文件、备份目录无需迁移）。
+> 详见 [slim/README.md](slim/README.md)，构建：`npm install && npx bower install --allow-root && ./slim/build.sh`。
+
 ### 更新说明（本 fork）
 
 - 支持 Apple Silicon（arm64）原生运行，修复旧版在 M 系列 Mac 上无法启动的问题
@@ -28,6 +33,7 @@
 | --------  | -----: | -----: | :----  | -- |
 | MacOS (Intel) | 64位 | DesktopNaotu-macOS-x64 | < 50M | 支持全部功能 |
 | MacOS (Apple Silicon) | 64位 | DesktopNaotu-darwin-arm64 | 约 240M | 支持全部功能 |
+| **MacOS (Apple Silicon) — SlimNaotu** | 64位 | **slim/build.sh 本地构建** | **约 3.4M** | 支持全部功能 |
 | Linux | 64位 | DesktopNaotu-linux-x64 | < 50M | 支持全部功能 |
 | Windows 7/10 | 64位 | DesktopNaotu-win32-x64 | < 50M | 支持全部功能 |
 | Windows 7/10 | 32位 | DesktopNaotu-win32-ia32 | < 50M | 支持全部功能 |

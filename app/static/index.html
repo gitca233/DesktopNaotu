@@ -18,6 +18,12 @@
 
   <!-- bower:js -->
   <!-- endbower -->
+  <!-- SLIM-CHANGES: npm libraries the renderer code require()s (moment / jszip /
+       ejs) are pre-loaded as UMD globals, then node-shim.js installs the
+       Node/Electron compatibility layer used by the native Swift shell.
+       Under Electron the shim is a no-op and the original require() works. -->
+  <script src="js/vendor-libs.js"></script>
+  <script src="js/node-shim.js"></script>
   <script src="js/jquery.min.js"></script>
   <script>
     // 在 nodeIntegration 环境下，jQuery 的 UMD 会走 CommonJS 分支而不设置全局变量，
